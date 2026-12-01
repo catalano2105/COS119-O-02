@@ -28,6 +28,14 @@
     <ClCompile><WarningLevel>Level4</WarningLevel><SDLCheck>true</SDLCheck><ConformanceMode>true</ConformanceMode><LanguageStandard>stdcpp20</LanguageStandard></ClCompile>
     <Link><SubSystem>Console</SubSystem></Link>
   </ItemDefinitionGroup>
-  <ItemGroup><ClCompile Include="Magic8Ball.cpp" /></ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Magic8Ball.cpp" />
+    <ClCompile Include="AnswerPack.cpp" />
+    <ClCompile Include="Magic8BallLogic.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AnswerPack.h" />
+    <ClInclude Include="Magic8Ball.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
