@@ -32,10 +32,12 @@
     <ClCompile Include="Magic8Ball.cpp" />
     <ClCompile Include="AnswerPack.cpp" />
     <ClCompile Include="Magic8BallLogic.cpp" />
+    <ClCompile Include="ConsoleUI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AnswerPack.h" />
     <ClInclude Include="Magic8Ball.h" />
+    <ClInclude Include="ConsoleUI.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

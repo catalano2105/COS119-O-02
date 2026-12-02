@@ -1,11 +1,8 @@
-#include "Magic8Ball.h"
-
-#include <iostream>
+#include "ConsoleUI.h"
 
 int main()
 {
-    Magic8Ball ball;
-    // Temporary check: print one answer before the player menu is added.
-    std::cout << ball.Shake() << '\n';
+    ConsoleUI app;
+    app.Run();
     return 0;
 }
