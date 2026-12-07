@@ -8,10 +8,17 @@ public:
     void Run();
 
 private:
+    enum class SetupResult { Begin, Back, InputEnded };
+
     Magic8Ball ball;
 
-    // 0 means input ended; otherwise the number is a valid option.
-    int ReadChoice(int optionCount) const;
-    // True returns to the main menu; false exits the application.
+    std::size_t ReadChoice(std::size_t optionCount) const;
+    SetupResult SetUpQuestioning();
     bool AskQuestions();
+    bool CreatePack();
+    bool EditPacks();
+    bool AddAnswer(std::size_t packIndex);
+    bool ReplaceAnswer(std::size_t packIndex);
+    bool AddToActivePack();
+    void PrintPack(std::size_t packIndex, std::size_t menuNumber) const;
 };
