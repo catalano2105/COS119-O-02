@@ -40,15 +40,28 @@ std::size_t ConsoleUI::ReadChoice(std::size_t optionCount) const
         // Read the entire trimmed line. This supports pack choices above 9
         // without accepting inputs such as 2x or 1 2.
         const std::string choiceText = Trim(line);
-        if (!choiceText.empty() && choiceText.find_first_not_of("0123456789") == std::string::npos)
-        {
-            std::istringstream parser(choiceText);
-            std::size_t choice = 0;
-            if (parser >> choice && choice >= 1 && choice <= optionCount)
-                return choice;
-        }
 
+        //the following block replaces my previous way of checking user validation and taking input to better match the needs of milestone 3.
+
+        std::size_t used = 0; // Starts the character count at zero.
+        
+        try //tries taking the input in choice text and updating the vallue of choice
+        {
+            int choice = std::stoi(choiceText, &used);// Converts the number and records where it stopped.
+
+            if (used == choiceText.size() && choice > 0 && choice <= optionCount) //if the number is equle to the choice entered, and in range, return the number to use it
+            {
+                return choice;
+            }
+        } 
+
+        catch (...) //catches invalid inputs and informs the user that they need options 1-4
+        { 
+           //use the error choice below
+
+        } 
         std::cout << "Invalid choice. Enter 1-" << optionCount << ".\n";
+       
     }
 }
 
