@@ -21,4 +21,5 @@ private:
     bool ReplaceAnswer(std::size_t packIndex);
     bool AddToActivePack();
     void PrintPack(std::size_t packIndex, std::size_t menuNumber) const;
+    void PrintAllPacks(); //this will be used in the refactoring of shared code between editPacks and setUpQuestioning
 };

@@ -18,3 +18,26 @@ I appreciate the feedback I’ve gotten so far. Testing save and load with a sma
 **Next:** In Week 3, I plan to add answer removal, distinguish Back from Main Menu, and prompt for the first answer immediately after creating a pack. In Week 4, my priority is saving and loading packs across restarts. A session log export is optional.
 
 See the [Milestone 2 planning worksheet](docs/CCatalano_Milestone2.md) for the remaining tests and issue plans.
+
+
+## Week 3 Project Stand-Up
+
+### Overview
+This week I focused on menu input validation, improving navigation, and refactoring code that both pack menus used.
+
+### Improvements
+- Switched menu input to `std::stoi` and checked that it read the whole entry before accepting a choice.
+- Added “Return to Main Menu” from the selected-pack screen while keeping “Back” as a way to return to the pack list.
+- Moved the duplicate pack-list loop into `PrintAllPacks()` and kept the active-only picker separate.
+- Added clearer headings to Replace Answer and the options shown after an answer, and added space before error messages.
+
+### Challenges
+Finishing last week’s work late made this week feel more disorganized. I focused on navigation and refactoring first, so I didn’t get back to answer removal. Windows also occasionally blocked the program from launching after a successful build, but waiting and trying again let me continue testing.
+
+### Accomplishments
+I verified that invalid inputs still let the player retry, that “Back” and “Return to Main Menu” went to different screens as intended, and that both pack lists still showed the same numbers, answer counts, and on/off labels after the refactor. I also checked that replacing an answer and using the menu after a question still worked after the UI changes.
+
+### Next Steps
+My main Week 4 goal is to add save and load so custom packs and answers survive a restart. I’m also carrying over answer removal. The first-answer prompt and remaining menu cleanup are follow-ups.
+
+See the [Milestone 3 report](docs/Milestone3.md) for the full write-up and test checklist.

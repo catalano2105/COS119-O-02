@@ -40,15 +40,28 @@ std::size_t ConsoleUI::ReadChoice(std::size_t optionCount) const
         // Read the entire trimmed line. This supports pack choices above 9
         // without accepting inputs such as 2x or 1 2.
         const std::string choiceText = Trim(line);
-        if (!choiceText.empty() && choiceText.find_first_not_of("0123456789") == std::string::npos)
-        {
-            std::istringstream parser(choiceText);
-            std::size_t choice = 0;
-            if (parser >> choice && choice >= 1 && choice <= optionCount)
-                return choice;
-        }
 
-        std::cout << "Invalid choice. Enter 1-" << optionCount << ".\n";
+        //the following block replaces my previous way of checking user validation and taking input to better match the needs of milestone 3.
+
+        std::size_t used = 0; // Starts the character count at zero.
+        
+        try //tries taking the input in choice text and updating the vallue of choice
+        {
+            int choice = std::stoi(choiceText, &used);// Converts the number and records where it stopped.
+
+            if (used == choiceText.size() && choice > 0 && choice <= optionCount) //if the number is equle to the choice entered, and in range, return the number to use it
+            {
+                return choice;
+            }
+        } 
+
+        catch (...) //catches invalid inputs and informs the user that they need options 1-4
+        { 
+           //use the error choice below
+
+        } 
+        std::cout << "\nInvalid choice. Enter 1-" << optionCount << ".\n";
+       
     }
 }
 
@@ -60,6 +73,12 @@ void ConsoleUI::PrintPack(std::size_t packIndex, std::size_t menuNumber) const
               << " (" << pack.Count() << (pack.Count() == 1 ? " answer)\n" : " answers)\n");
 }
 
+void ConsoleUI::PrintAllPacks()// Replaces the duplicate list loops in Edit Packs and Ask Setup. Prints every pack in order.
+{
+    for (std::size_t index = 0; index < ball.PackCount(); ++index)
+        PrintPack(index, index + 1);
+}
+
 // Pack numbers toggle on/off immediately; Back does not undo those changes.
 // Begin returns to the caller only when at least one active pack has an answer.
 ConsoleUI::SetupResult ConsoleUI::SetUpQuestioning()
@@ -68,8 +87,8 @@ ConsoleUI::SetupResult ConsoleUI::SetUpQuestioning()
     {
         std::cout << "\nAsk setup - choose active packs\n"
                   << "Select a pack number to toggle it. Changes apply immediately.\n";
-        for (std::size_t index = 0; index < ball.PackCount(); ++index)
-            PrintPack(index, index + 1);
+
+        PrintAllPacks(); // Shares Edit Packs' list; Ask Setup still handles toggling.
 
         const auto begin = ball.PackCount() + 1;
         const auto back = begin + 1;
@@ -123,11 +142,18 @@ bool ConsoleUI::AskQuestions()
         bool askAgain = false;
         while (!askAgain)
         {
-            std::cout << "\n1. Ask another question\n"
-                      << "2. Switch active packs\n"
-                      << "3. Add an answer\n"
-                      << "4. Return to main menu\n"
-                      << "5. Quit\n";
+            std::cout
+                << "\nChoose Your Destiny:\n"
+
+                << "\n1. Ask another question\n"
+                   
+                << "2. Switch active packs\n"
+                   
+                << "3. Add an answer\n"
+                    
+                << "4. Return to main menu\n"
+                    
+                << "5. Quit\n";
 
             switch (ReadChoice(5))
             {
@@ -191,10 +217,11 @@ bool ConsoleUI::ReplaceAnswer(std::size_t packIndex)
     const AnswerPack& pack = ball.PackAt(packIndex);
     if (pack.Count() == 0)
     {
-        std::cout << "No answers to replace. Add an answer first.\n";
+        std::cout << "\nNo answers to replace. Add an answer first.\n";
         return true;
     }
 
+    std::cout << "\nSelect an Answer to replace in " << pack.Name()<<"\n"; //displays a prompt to the user instructing them on what to do, whcih should make things clearer
     for (std::size_t index = 0; index < pack.Count(); ++index)
         std::cout << index + 1 << ". " << pack.At(index) << '\n';
     const auto back = pack.Count() + 1;
@@ -221,25 +248,28 @@ bool ConsoleUI::EditPacks()
     while (true)
     {
         std::cout << "\nEdit packs (this session only) - choose a pack\n";
-        for (std::size_t index = 0; index < ball.PackCount(); ++index)
-            PrintPack(index, index + 1);
+
+        PrintAllPacks(); // Shares Ask Setup's list; Edit Packs still handles the choice.
+
         const auto back = ball.PackCount() + 1;
         std::cout << back << ". Back\n";
 
         const auto choice = ReadChoice(back);
         if (choice == 0 || choice == back)
-            return choice != 0;
+            return choice != 0; // Back keeps Run going; closed input stops it.
 
         const auto packIndex = choice - 1;
         while (true)
         {
             std::cout << "\nEditing " << ball.PackAt(packIndex).Name() << '\n'
-                      << "1. Add an answer\n2. Replace an answer\n3. Back\n";
-            const auto action = ReadChoice(3);
+                      << "1. Add an answer\n2. Replace an answer\n3. Back\n4. Return to Main Menu\n";
+            const auto action = ReadChoice(4);
             if (action == 0)
                 return false;
             if (action == 3)
-                break;
+                break; // Back: leave the inner loop and show the pack list.
+            if (action == 4) //if 4 is selected, return to menu
+                return true; 
             if (!(action == 1 ? AddAnswer(packIndex) : ReplaceAnswer(packIndex)))
                 return false;
         }
@@ -248,7 +278,7 @@ bool ConsoleUI::EditPacks()
 
 // Store actual pack positions so the filtered menu can map back to the full list.
 // The displayed number is not necessarily the pack position plus one.
-bool ConsoleUI::AddToActivePack()
+bool ConsoleUI::AddToActivePack() 
 {
     std::vector<std::size_t> activeIndices;
     for (std::size_t index = 0; index < ball.PackCount(); ++index)
