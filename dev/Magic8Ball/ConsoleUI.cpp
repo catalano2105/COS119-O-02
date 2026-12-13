@@ -60,7 +60,7 @@ std::size_t ConsoleUI::ReadChoice(std::size_t optionCount) const
            //use the error choice below
 
         } 
-        std::cout << "Invalid choice. Enter 1-" << optionCount << ".\n";
+        std::cout << "\nInvalid choice. Enter 1-" << optionCount << ".\n";
        
     }
 }
@@ -142,11 +142,18 @@ bool ConsoleUI::AskQuestions()
         bool askAgain = false;
         while (!askAgain)
         {
-            std::cout << "\n1. Ask another question\n"
-                      << "2. Switch active packs\n"
-                      << "3. Add an answer\n"
-                      << "4. Return to main menu\n"
-                      << "5. Quit\n";
+            std::cout
+                << "\nChoose Your Destiny:\n"
+
+                << "\n1. Ask another question\n"
+                   
+                << "2. Switch active packs\n"
+                   
+                << "3. Add an answer\n"
+                    
+                << "4. Return to main menu\n"
+                    
+                << "5. Quit\n";
 
             switch (ReadChoice(5))
             {
@@ -210,10 +217,11 @@ bool ConsoleUI::ReplaceAnswer(std::size_t packIndex)
     const AnswerPack& pack = ball.PackAt(packIndex);
     if (pack.Count() == 0)
     {
-        std::cout << "No answers to replace. Add an answer first.\n";
+        std::cout << "\nNo answers to replace. Add an answer first.\n";
         return true;
     }
 
+    std::cout << "\nSelect an Answer to replace in " << pack.Name()<<"\n"; //displays a prompt to the user instructing them on what to do, whcih should make things clearer
     for (std::size_t index = 0; index < pack.Count(); ++index)
         std::cout << index + 1 << ". " << pack.At(index) << '\n';
     const auto back = pack.Count() + 1;
