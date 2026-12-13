@@ -241,18 +241,20 @@ bool ConsoleUI::EditPacks()
 
         const auto choice = ReadChoice(back);
         if (choice == 0 || choice == back)
-            return choice != 0;
+            return choice != 0; // Back keeps Run going; closed input stops it.
 
         const auto packIndex = choice - 1;
         while (true)
         {
             std::cout << "\nEditing " << ball.PackAt(packIndex).Name() << '\n'
-                      << "1. Add an answer\n2. Replace an answer\n3. Back\n";
-            const auto action = ReadChoice(3);
+                      << "1. Add an answer\n2. Replace an answer\n3. Back\n4. Return to Main Menu\n";
+            const auto action = ReadChoice(4);
             if (action == 0)
                 return false;
             if (action == 3)
-                break;
+                break; // Back: leave the inner loop and show the pack list.
+            if (action == 4) //if 4 is selected, return to menu
+                return true; 
             if (!(action == 1 ? AddAnswer(packIndex) : ReplaceAnswer(packIndex)))
                 return false;
         }
@@ -261,7 +263,7 @@ bool ConsoleUI::EditPacks()
 
 // Store actual pack positions so the filtered menu can map back to the full list.
 // The displayed number is not necessarily the pack position plus one.
-bool ConsoleUI::AddToActivePack()
+bool ConsoleUI::AddToActivePack() 
 {
     std::vector<std::size_t> activeIndices;
     for (std::size_t index = 0; index < ball.PackCount(); ++index)
