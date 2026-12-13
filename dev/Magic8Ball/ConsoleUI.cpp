@@ -73,6 +73,12 @@ void ConsoleUI::PrintPack(std::size_t packIndex, std::size_t menuNumber) const
               << " (" << pack.Count() << (pack.Count() == 1 ? " answer)\n" : " answers)\n");
 }
 
+void ConsoleUI::PrintAllPacks()// Replaces the duplicate list loops in Edit Packs and Ask Setup. Prints every pack in order.
+{
+    for (std::size_t index = 0; index < ball.PackCount(); ++index)
+        PrintPack(index, index + 1);
+}
+
 // Pack numbers toggle on/off immediately; Back does not undo those changes.
 // Begin returns to the caller only when at least one active pack has an answer.
 ConsoleUI::SetupResult ConsoleUI::SetUpQuestioning()
@@ -81,8 +87,8 @@ ConsoleUI::SetupResult ConsoleUI::SetUpQuestioning()
     {
         std::cout << "\nAsk setup - choose active packs\n"
                   << "Select a pack number to toggle it. Changes apply immediately.\n";
-        for (std::size_t index = 0; index < ball.PackCount(); ++index)
-            PrintPack(index, index + 1);
+
+        PrintAllPacks(); // Shares Edit Packs' list; Ask Setup still handles toggling.
 
         const auto begin = ball.PackCount() + 1;
         const auto back = begin + 1;
@@ -234,8 +240,9 @@ bool ConsoleUI::EditPacks()
     while (true)
     {
         std::cout << "\nEdit packs (this session only) - choose a pack\n";
-        for (std::size_t index = 0; index < ball.PackCount(); ++index)
-            PrintPack(index, index + 1);
+
+        PrintAllPacks(); // Shares Ask Setup's list; Edit Packs still handles the choice.
+
         const auto back = ball.PackCount() + 1;
         std::cout << back << ". Back\n";
 
