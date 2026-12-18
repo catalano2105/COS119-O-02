@@ -177,6 +177,7 @@ bool ConsoleUI::AskQuestions()
                 return true;
             case 0:
             case 5:
+                ball.SavedPacks(); //adding this here so it saves upon quiting in all cases found so far
                 return false;
             }
         }
