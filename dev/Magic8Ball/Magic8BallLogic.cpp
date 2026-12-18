@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <fstream>
 
 namespace
 {
@@ -38,6 +39,8 @@ bool Magic8Ball::CreatePack(const std::string& name)
     }
      
     packs.emplace_back(name);
+    std::ofstream savedPackFile("savedPacks.txt"); //opens a file called savedPacks
+    savedPackFile << name << '\n'; //writes the name of the created pack in the save file. 
     return true;
 }
 
