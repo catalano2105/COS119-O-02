@@ -3,6 +3,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <fstream>
 
 namespace
 {
@@ -341,6 +342,7 @@ void ConsoleUI::Run()
             break;
         case 0:
         case 4:
+            ball.SavedPacks();
             running = false;
             break;
         }

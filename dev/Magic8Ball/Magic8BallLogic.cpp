@@ -17,6 +17,15 @@ namespace
 Magic8Ball::Magic8Ball()
     : packs{ AnswerPack{} }, engine(std::random_device{}())
 {
+    std::ifstream readSavedPack("savedPacks.txt"); //opens file for reading
+    std::string loadedName; //creates string called loadName
+
+    if (std::getline(readSavedPack, loadedName) && !loadedName.empty()) //checks that loaded name is not empty
+    { 
+       packs.emplace_back(loadedName); //adds loadedName data into packs vector
+
+    }
+   
 }
 
 std::size_t Magic8Ball::PackCount() const
@@ -39,8 +48,20 @@ bool Magic8Ball::CreatePack(const std::string& name)
     }
      
     packs.emplace_back(name);
-    std::ofstream savedPackFile("savedPacks.txt"); //opens a file called savedPacks
-    savedPackFile << name << '\n'; //writes the name of the created pack in the save file. 
+    return true;
+}
+
+bool Magic8Ball::SavedPacks() const
+{ 
+    if (packs.size() > 1) //checks if there are packs to save
+    {
+        std::ofstream savedPackFile("savedPacks.txt"); //opens the file called savedPacks to save packs to
+        if (!savedPackFile) //checks if there it failed to open for writing, if so return bool as false and do not save packs
+            return false; 
+        savedPackFile << packs.back().Name() << '\n'; //writes the name of the created pack in the save file. 
+        savedPackFile.close(); //closes save file
+        return savedPackFile.good();
+    }
     return true;
 }
 
