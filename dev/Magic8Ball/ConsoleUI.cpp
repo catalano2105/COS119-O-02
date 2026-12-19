@@ -3,6 +3,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <fstream>
 
 namespace
 {
@@ -176,6 +177,7 @@ bool ConsoleUI::AskQuestions()
                 return true;
             case 0:
             case 5:
+                ball.SavedPacks(); //adding this here so it saves upon quiting in all cases found so far
                 return false;
             }
         }
@@ -341,6 +343,7 @@ void ConsoleUI::Run()
             break;
         case 0:
         case 4:
+            ball.SavedPacks();
             running = false;
             break;
         }

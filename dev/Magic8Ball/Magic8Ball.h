@@ -16,6 +16,7 @@ public:
     void TogglePack(std::size_t index);
     std::size_t ActiveAnswerCount() const;
     bool TryShake(std::string& answer);
+    bool SavedPacks() const; //creates a function to check if a save occured correctlly
 
 private:
     std::vector<AnswerPack> packs;

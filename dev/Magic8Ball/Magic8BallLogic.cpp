@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <cctype>
+#include <fstream>
+#include <sstream>
 
 namespace
 {
@@ -16,6 +18,46 @@ namespace
 Magic8Ball::Magic8Ball()
     : packs{ AnswerPack{} }, engine(std::random_device{}())
 {
+    std::ifstream readSavedPack("savedPacks.txt"); //opens file for reading
+    std::string loadedName; //creates string called loadName
+
+    while (std::getline(readSavedPack, loadedName)) //checks that loaded name is not empty
+    { 
+        std::string activeText, countText;
+        if (!std::getline(readSavedPack, activeText) || !std::getline(readSavedPack, countText))
+        {
+            return;
+        }
+
+        
+        std::istringstream countStream(countText);
+
+        int answerCount = 0;
+        char extra;
+        if (!(countStream >> answerCount) || answerCount < 0 || (countStream >> extra))
+        {
+            return;
+        }
+
+        if (loadedName.empty() || (activeText != "0" && activeText != "1"))
+            return;
+
+        AnswerPack loadedPack(loadedName);
+        if (activeText == "1")
+            loadedPack.ToggleActive();
+
+        for (int j = 0; j < answerCount; ++j)
+        {
+            std::string answer;
+            if (!std::getline(readSavedPack, answer))
+                return;
+            loadedPack.AddAnswer(answer);
+        }
+        packs.push_back(loadedPack);
+        
+
+    }
+   
 }
 
 std::size_t Magic8Ball::PackCount() const
@@ -38,6 +80,29 @@ bool Magic8Ball::CreatePack(const std::string& name)
     }
      
     packs.emplace_back(name);
+    return true;
+}
+
+bool Magic8Ball::SavedPacks() const
+{ 
+    if (packs.size() > 1) //checks if there are packs to save
+    {
+        std::ofstream savedPackFile("savedPacks.txt"); //opens the file called savedPacks to save packs to
+        if (!savedPackFile) //checks if there it failed to open for writing, if so return bool as false and do not save packs
+            return false; 
+        for (std::size_t i = 1; i < packs.size(); ++i) //for the size of packs, save each pack name and start a new line
+        {
+            savedPackFile << packs[i].Name() << '\n';
+            savedPackFile << packs[i].IsActive() << '\n'; //runs the function to check and disply if the pack is active
+            savedPackFile << packs[i].Count() << '\n'; //runs the function on packs index to find out how many answers it has to be written
+            for (std::size_t j = 0; j < packs[i].Count(); ++j) //starting at index zero, this loop iterates using j, and goes through each answer based on the pack indexes count
+            {
+                savedPackFile << packs[i].At(j) << '\n'; //itterates through each answer of a given pack writing its answer at the place j is indicating to the save file
+            }
+        }
+        savedPackFile.close(); //closes save file
+        return savedPackFile.good();
+    }
     return true;
 }
 
