@@ -48,4 +48,4 @@ See the [Milestone 3 report](docs/Milestone3.md) for the full write-up and test 
 
 **Reflection:** File streams clicked once I compared them to `cin` and `cout`. Next time, I want to start with a small save and restart test earlier in the week and commit each working step as I go.
 
-**Next:** I plan to go back and add answer removal, prompt for the first answer when creating a pack, and test missing or invalid save files. I wanted to get those done this week, but I chose to focus on saving and loading because that was the main feature I'd been working toward.
+**Next:** I plan to go back and add answer removal, prompt for the first answer when creating a pack, and test missing or invalid save files. I wanted to get those done this week, but I chose to focus on saving and loading because that was the main feature I'd been working toward. Longer term, I want to make it easier for players to see which answer packs are active at a glance.
