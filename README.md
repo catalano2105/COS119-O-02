@@ -41,3 +41,11 @@ I verified that invalid inputs still let the player retry, that “Back” and �
 My main Week 4 goal is to add save and load so custom packs and answers survive a restart. I’m also carrying over answer removal. The first-answer prompt and remaining menu cleanup are follow-ups.
 
 See the [Milestone 3 report](docs/Milestone3.md) for the full write-up and test checklist.
+
+## Final Week 4 Stand-Up
+
+**Progress:** The Magic 8 Ball now saves custom packs and restores their names, answers, and active settings when it starts again. I tested multiple packs, including one with no answers, and verified that an edited answer was still there after restarting. I also tested both Quit options.
+
+**Reflection:** File streams clicked once I compared them to `cin` and `cout`. Next time, I want to start with a small save and restart test earlier in the week and commit each working step as I go.
+
+**Next:** I plan to go back and add answer removal, prompt for the first answer when creating a pack, and test missing or invalid save files. I wanted to get those done this week, but I chose to focus on saving and loading because that was the main feature I'd been working toward.
